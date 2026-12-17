@@ -11,13 +11,22 @@
           "exclude_label": "Ausschluss-Label",
           "exclude_entities": "Diese Entitäten nicht mitzählen",
           "cover_classes": "Diese Rollo-Arten zählen",
-          "opening_classes": "Diese Fenster-/Tür-Arten zählen"
+          "opening_classes": "Diese Fenster-/Tür-Arten zählen",
+          "holiday_calendars": "Rollläden: Feiertagskalender",
+          "season_sensor": "Rollläden: Jahreszeit-Sensor",
+          "labels_north": "Rollläden: Label Nordfenster",
+          "labels_east": "Rollläden: Label Ostfenster",
+          "labels_south": "Rollläden: Label Südfenster",
+          "labels_west": "Rollläden: Label Westfenster"
         },
         "data_description": {
           "exclude_label": "Entitäten oder Geräte mit diesem Label zählen nicht mit (wie im Dashboard).",
           "exclude_entities": "Einzelne Lichter, Rollos, Kontakte oder Personen ausschließen.",
           "cover_classes": "Geräteklassen der Rollos, die als „offen“ gezählt werden.",
-          "opening_classes": "Geräteklassen der Kontakte, die als Fenster oder Tür zählen."
+          "opening_classes": "Geräteklassen der Kontakte, die als Fenster oder Tür zählen.",
+          "holiday_calendars": "An diesen Tagen gelten die Wochenendzeiten. Nur Kalender mit freien Tagen wählen.",
+          "season_sensor": "Leer = sensor.season.",
+          "labels_north": "Rollläden mit diesem Label bekommen den Hitzeschutz Nord. Entsprechend für Ost, Süd und West."
         }
       }
     }
@@ -30,13 +39,22 @@
           "exclude_label": "Ausschluss-Label",
           "exclude_entities": "Diese Entitäten nicht mitzählen",
           "cover_classes": "Diese Rollo-Arten zählen",
-          "opening_classes": "Diese Fenster-/Tür-Arten zählen"
+          "opening_classes": "Diese Fenster-/Tür-Arten zählen",
+          "holiday_calendars": "Rollläden: Feiertagskalender",
+          "season_sensor": "Rollläden: Jahreszeit-Sensor",
+          "labels_north": "Rollläden: Label Nordfenster",
+          "labels_east": "Rollläden: Label Ostfenster",
+          "labels_south": "Rollläden: Label Südfenster",
+          "labels_west": "Rollläden: Label Westfenster"
         },
         "data_description": {
           "exclude_label": "Entitäten oder Geräte mit diesem Label zählen nicht mit (wie im Dashboard).",
           "exclude_entities": "Einzelne Lichter, Rollos, Kontakte oder Personen ausschließen.",
           "cover_classes": "Geräteklassen der Rollos, die als „offen“ gezählt werden.",
-          "opening_classes": "Geräteklassen der Kontakte, die als Fenster oder Tür zählen."
+          "opening_classes": "Geräteklassen der Kontakte, die als Fenster oder Tür zählen.",
+          "holiday_calendars": "An diesen Tagen gelten die Wochenendzeiten. Nur Kalender mit freien Tagen wählen.",
+          "season_sensor": "Leer = sensor.season.",
+          "labels_north": "Rollläden mit diesem Label bekommen den Hitzeschutz Nord. Entsprechend für Ost, Süd und West."
         }
       }
     }
@@ -87,6 +105,9 @@
       },
       "energy_coach": {
         "name": "Energie-Coach"
+      },
+      "shutter_config": {
+        "name": "Rollladen-Einstellungen"
       }
     },
     "binary_sensor": {

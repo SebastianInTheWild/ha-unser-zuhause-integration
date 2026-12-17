@@ -7,6 +7,15 @@ CONF_EXCLUDE_ENTITIES = "exclude_entities"
 CONF_COVER_CLASSES = "cover_classes"
 CONF_OPENING_CLASSES = "opening_classes"
 
+# Einstellungen für den Rollladen-Blueprint
+CONF_HOLIDAYS = "holiday_calendars"
+CONF_SEASON = "season_sensor"
+DIRECTIONS = ["north", "east", "south", "west"]
+CONF_DIRECTION_LABELS = {d: f"labels_{d}" for d in DIRECTIONS}
+# Sensor, aus dem der Blueprint liest; er findet ihn über das Attribut uz_type
+SHUTTER_CONFIG = "shutter_config"
+SHUTTER_TYPE = "shutters"
+
 # Rollos ohne Geräteklasse zählen als "other"
 COVER_CLASSES = ["shutter", "blind", "shade", "curtain", "awning", "window", "garage", "gate", "door", "damper", "other"]
 OPENING_CLASSES = ["window", "door", "garage_door", "opening"]
@@ -17,6 +26,9 @@ DEFAULT_OPTIONS = {
     CONF_COVER_CLASSES: ["shutter", "blind", "shade", "curtain", "awning", "window", "other"],
     # "opening" ist zu allgemein (z. B. Tankerkönig: Tankstelle geöffnet), daher nur auf Wunsch
     CONF_OPENING_CLASSES: ["window", "door", "garage_door"],
+    CONF_HOLIDAYS: [],
+    CONF_SEASON: "",
+    **{key: [] for key in CONF_DIRECTION_LABELS.values()},
 }
 
 # Schlüssel der Sensoren (translation_key). Die Strategy findet die Sensoren darüber.

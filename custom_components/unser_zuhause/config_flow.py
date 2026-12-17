@@ -12,6 +12,7 @@ from homeassistant.helpers.selector import (
     EntitySelector,
     EntitySelectorConfig,
     LabelSelector,
+    LabelSelectorConfig,
     SelectSelector,
     SelectSelectorConfig,
     SelectSelectorMode,
@@ -19,14 +20,23 @@ from homeassistant.helpers.selector import (
 
 from .const import (
     CONF_COVER_CLASSES,
+    CONF_DIRECTION_LABELS,
     CONF_EXCLUDE_ENTITIES,
     CONF_EXCLUDE_LABEL,
+    CONF_HOLIDAYS,
     CONF_OPENING_CLASSES,
+    CONF_SEASON,
     COVER_CLASSES,
     DEFAULT_OPTIONS,
     DOMAIN,
     OPENING_CLASSES,
 )
+
+
+def _suggested(current: dict[str, Any], key: str) -> vol.Optional:
+    """Vorschlag statt Vorgabe, damit man das Feld auch wieder leeren kann."""
+    value = current.get(key)
+    return vol.Optional(key, **({"description": {"suggested_value": value}} if value else {}))
 
 
 def options_schema(options: dict[str, Any]) -> vol.Schema:
@@ -56,6 +66,16 @@ def options_schema(options: dict[str, Any]) -> vol.Schema:
                     translation_key=CONF_OPENING_CLASSES,
                 )
             ),
+            _suggested(current, CONF_HOLIDAYS): EntitySelector(
+                EntitySelectorConfig(multiple=True, domain=["calendar", "binary_sensor", "input_boolean"])
+            ),
+            _suggested(current, CONF_SEASON): EntitySelector(
+                EntitySelectorConfig(domain=["sensor"], integration="season")
+            ),
+            **{
+                _suggested(current, key): LabelSelector(LabelSelectorConfig(multiple=True))
+                for key in CONF_DIRECTION_LABELS.values()
+            },
         }
     )
 
@@ -67,6 +87,9 @@ def clean_options(user_input: dict[str, Any]) -> dict[str, Any]:
         CONF_EXCLUDE_ENTITIES: list(user_input.get(CONF_EXCLUDE_ENTITIES) or []),
         CONF_COVER_CLASSES: list(user_input.get(CONF_COVER_CLASSES) or []),
         CONF_OPENING_CLASSES: list(user_input.get(CONF_OPENING_CLASSES) or []),
+        CONF_HOLIDAYS: list(user_input.get(CONF_HOLIDAYS) or []),
+        CONF_SEASON: user_input.get(CONF_SEASON) or "",
+        **{key: list(user_input.get(key) or []) for key in CONF_DIRECTION_LABELS.values()},
     }
 
 

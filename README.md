@@ -75,6 +75,9 @@ Einstellbar sind:
 - einzelne Entitäten, die nicht mitzählen
 - welche Rollo-Arten mitzählen (Standard: alles außer Garagentor, Tor, Tür, Klappe)
 - welche Kontakt-Arten als Fenster oder Tür zählen (Standard: Fenster, Tür, Garagentor; die allgemeine Klasse „Öffnung“ nur bei Bedarf, z. B. melden Tankstellen-Sensoren „geöffnet“ damit)
+- für den Rollladen-Blueprint: Feiertagskalender, Jahreszeit-Sensor und je Himmelsrichtung die Labels der Rollläden
+
+Der Sensor **Rollladen-Einstellungen** gibt die letzten drei an den Blueprint „Unser Zuhause – Rollläden“ weiter. Dort muss dann nichts mehr eingetragen werden. Er liefert außerdem den heutigen Sonnenauf- und -untergang (Attribute `sunrise` und `sunset`), damit der Blueprint Versatz und Grenzen exakt berechnet.
 
 ## Lizenz
 

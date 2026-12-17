@@ -3,7 +3,8 @@
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers import entity_registry as er, label_registry as lr
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from homeassistant.util import dt as dt_util
+from pytest_homeassistant_custom_component.common import MockConfigEntry, async_fire_time_changed
 
 from custom_components.unser_zuhause.const import DEFAULT_OPTIONS, DOMAIN
 
@@ -92,6 +93,10 @@ async def test_config_and_options_flow(hass: HomeAssistant) -> None:
     )
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert entry.options["opening_classes"] == ["window", "door"]
+    # Entladen, sonst bleibt der Timer des Hausmodus nach dem Test stehen
+    await hass.async_block_till_done()
+    assert await hass.config_entries.async_unload(entry.entry_id)
+    await hass.async_block_till_done()
 
 
 async def test_websocket(hass: HomeAssistant, hass_ws_client) -> None:
@@ -230,3 +235,29 @@ async def test_report_sensor(hass: HomeAssistant) -> None:
     assert state.attributes["title"] == "⚡ Woche"
     assert state.attributes["message"] == "Alles gut."
     assert state.state not in ("unknown", "unavailable")
+
+
+async def test_shutter_config(hass: HomeAssistant) -> None:
+    await _setup(hass, {**DEFAULT_OPTIONS, "holiday_calendars": ["calendar.rp"], "labels_south": ["sued"]})
+    state = _sensor(hass, "shutter_config")
+    assert state.state == "1"
+    assert state.attributes["uz_type"] == "shutters"
+    assert state.attributes["holidays"] == ["calendar.rp"]
+    assert state.attributes["south"] == ["sued"]
+    assert state.attributes["north"] == []
+
+
+async def test_shutter_sun_times(hass: HomeAssistant, freezer) -> None:
+    await hass.config.async_set_time_zone("Europe/Berlin")
+    hass.config.latitude, hass.config.longitude = 50.0, 8.0
+    freezer.move_to("2027-06-21 12:00:00+02:00")
+    await _setup(hass)
+    attrs = _sensor(hass, "shutter_config").attributes
+    assert attrs["sunrise"].startswith("2027-06-21T03:")  # UTC
+    assert attrs["sunset"].startswith("2027-06-21T19:")
+
+    # Nach Mitternacht gelten die Zeiten des neuen Tages
+    freezer.move_to("2027-06-22 00:00:00+02:00")
+    async_fire_time_changed(hass, dt_util.now())
+    await hass.async_block_till_done()
+    assert _sensor(hass, "shutter_config").attributes["sunrise"].startswith("2027-06-22T")

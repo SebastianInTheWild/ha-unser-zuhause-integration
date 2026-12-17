@@ -11,13 +11,22 @@
           "exclude_label": "Exclusion label",
           "exclude_entities": "Do not count these entities",
           "cover_classes": "Count these cover types",
-          "opening_classes": "Count these window/door types"
+          "opening_classes": "Count these window/door types",
+          "holiday_calendars": "Shutters: holiday calendars",
+          "season_sensor": "Shutters: season sensor",
+          "labels_north": "Shutters: north window labels",
+          "labels_east": "Shutters: east window labels",
+          "labels_south": "Shutters: south window labels",
+          "labels_west": "Shutters: west window labels"
         },
         "data_description": {
           "exclude_label": "Entities or devices with this label are not counted (same as in the dashboard).",
           "exclude_entities": "Exclude single lights, covers, contacts or persons.",
           "cover_classes": "Cover device classes counted as open.",
-          "opening_classes": "Contact device classes counted as window or door."
+          "opening_classes": "Contact device classes counted as window or door.",
+          "holiday_calendars": "Weekend times apply on these days. Choose calendars that only contain days off.",
+          "season_sensor": "Empty = sensor.season.",
+          "labels_north": "Shutters with this label get north heat protection. Likewise for east, south and west."
         }
       }
     }
@@ -30,13 +39,22 @@
           "exclude_label": "Exclusion label",
           "exclude_entities": "Do not count these entities",
           "cover_classes": "Count these cover types",
-          "opening_classes": "Count these window/door types"
+          "opening_classes": "Count these window/door types",
+          "holiday_calendars": "Shutters: holiday calendars",
+          "season_sensor": "Shutters: season sensor",
+          "labels_north": "Shutters: north window labels",
+          "labels_east": "Shutters: east window labels",
+          "labels_south": "Shutters: south window labels",
+          "labels_west": "Shutters: west window labels"
         },
         "data_description": {
           "exclude_label": "Entities or devices with this label are not counted (same as in the dashboard).",
           "exclude_entities": "Exclude single lights, covers, contacts or persons.",
           "cover_classes": "Cover device classes counted as open.",
-          "opening_classes": "Contact device classes counted as window or door."
+          "opening_classes": "Contact device classes counted as window or door.",
+          "holiday_calendars": "Weekend times apply on these days. Choose calendars that only contain days off.",
+          "season_sensor": "Empty = sensor.season.",
+          "labels_north": "Shutters with this label get north heat protection. Likewise for east, south and west."
         }
       }
     }
@@ -87,6 +105,9 @@
       },
       "energy_coach": {
         "name": "Energy coach"
+      },
+      "shutter_config": {
+        "name": "Shutter settings"
       }
     },
     "binary_sensor": {
